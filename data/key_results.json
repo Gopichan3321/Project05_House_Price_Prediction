@@ -1,0 +1,186 @@
+{
+ "n_clean": 12389,
+ "best_model": "LightGBM (tuned)",
+ "cv": [
+  {
+   "model": "LightGBM",
+   "RMSE_lakh": 8.417,
+   "RMSE_std": 0.366,
+   "MAE_lakh": 5.411,
+   "R2": 0.97,
+   "MAPE_%": 7.984,
+   "fit_time_s": 3.007
+  },
+  {
+   "model": "XGBoost",
+   "RMSE_lakh": 8.625,
+   "RMSE_std": 0.34,
+   "MAE_lakh": 5.473,
+   "R2": 0.969,
+   "MAPE_%": 8.046,
+   "fit_time_s": 3.554
+  },
+  {
+   "model": "Random Forest",
+   "RMSE_lakh": 10.92,
+   "RMSE_std": 0.508,
+   "MAE_lakh": 6.899,
+   "R2": 0.95,
+   "MAPE_%": 10.36,
+   "fit_time_s": 21.951
+  },
+  {
+   "model": "Ridge (\u03b1=1)",
+   "RMSE_lakh": 11.414,
+   "RMSE_std": 0.239,
+   "MAE_lakh": 6.785,
+   "R2": 0.945,
+   "MAPE_%": 9.694,
+   "fit_time_s": 0.2
+  },
+  {
+   "model": "Linear Regression",
+   "RMSE_lakh": 11.418,
+   "RMSE_std": 0.238,
+   "MAE_lakh": 6.787,
+   "R2": 0.945,
+   "MAPE_%": 9.695,
+   "fit_time_s": 0.388
+  },
+  {
+   "model": "Decision Tree",
+   "RMSE_lakh": 14.061,
+   "RMSE_std": 0.62,
+   "MAE_lakh": 8.998,
+   "R2": 0.917,
+   "MAPE_%": 13.582,
+   "fit_time_s": 0.42
+  },
+  {
+   "model": "Baseline (median)",
+   "RMSE_lakh": 50.227,
+   "RMSE_std": 2.156,
+   "MAE_lakh": 35.342,
+   "R2": -0.06,
+   "MAPE_%": 72.863,
+   "fit_time_s": 0.179
+  }
+ ],
+ "test": {
+  "RMSE_lakh": 8.615,
+  "MAE_lakh": 5.362,
+  "R2": 0.97,
+  "MAPE_%": 7.649,
+  "within_10%": 69.895
+ },
+ "test_table": [
+  {
+   "model": "Tuned LightGBM",
+   "RMSE_lakh": 8.62,
+   "MAE_lakh": 5.36,
+   "R2": 0.97,
+   "MAPE_%": 7.65,
+   "within_10%": 69.9
+  },
+  {
+   "model": "Linear Regression",
+   "RMSE_lakh": 10.66,
+   "MAE_lakh": 6.52,
+   "R2": 0.95,
+   "MAPE_%": 9.32,
+   "within_10%": 62.15
+  },
+  {
+   "model": "Baseline (median)",
+   "RMSE_lakh": 50.87,
+   "MAE_lakh": 35.43,
+   "R2": -0.06,
+   "MAPE_%": 72.47,
+   "within_10%": 10.57
+  }
+ ],
+ "best_params": {
+  "subsample": 0.85,
+  "reg_lambda": 5,
+  "num_leaves": 15,
+  "n_estimators": 700,
+  "min_child_samples": 20,
+  "learning_rate": 0.03,
+  "colsample_bytree": 0.6
+ },
+ "importance": {
+  "locality_tier": 24.856,
+  "area_sqft": 23.939,
+  "builder_grade": 9.266,
+  "log_area": 6.088,
+  "dist_it_hub_km": 5.953,
+  "property_type": 4.676,
+  "dist_metro_km": 3.273,
+  "age_years": 1.793,
+  "city": 1.614,
+  "bhk": 1.544
+ },
+ "mape_city": {
+  "Bengaluru": 7.8,
+  "Chennai": 7.6,
+  "Hyderabad": 7.5,
+  "Pune": 7.6
+ },
+ "mape_band": {
+  "< 40L": 7.8,
+  "40-80L": 7.5,
+  "80L-1.5Cr": 7.4,
+  "> 1.5Cr": 8.5
+ },
+ "mape_type": {
+  "Apartment": 7.6,
+  "Independent House": 7.4,
+  "Villa": 8.4
+ },
+ "verdict": {
+  "Fair": 88.1,
+  "Over-priced": 7.5,
+  "Under-priced / good deal": 4.5
+ },
+ "whatif": [
+  {
+   "city": "Hyderabad",
+   "locality": "Gachibowli",
+   "tier": "Prime",
+   "predicted_lakh": 87.4
+  },
+  {
+   "city": "Hyderabad",
+   "locality": "Kompally",
+   "tier": "Outer",
+   "predicted_lakh": 29.3
+  },
+  {
+   "city": "Bengaluru",
+   "locality": "Whitefield",
+   "tier": "Prime",
+   "predicted_lakh": 102.1
+  },
+  {
+   "city": "Bengaluru",
+   "locality": "Hoskote",
+   "tier": "Outer",
+   "predicted_lakh": 27.7
+  },
+  {
+   "city": "Pune",
+   "locality": "Hinjewadi",
+   "tier": "Prime",
+   "predicted_lakh": 94.2
+  },
+  {
+   "city": "Chennai",
+   "locality": "Tambaram",
+   "tier": "Outer",
+   "predicted_lakh": 31.2
+  }
+ ],
+ "removed_dups": 160,
+ "removed_bad": 11,
+ "rupee_fixed": 45
+}
